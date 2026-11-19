@@ -171,6 +171,11 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem;color:var(--mut)
 .card:hover .ico svg{animation:pop .9s var(--ease)}
 @keyframes pop{40%{transform:scale(1.25) rotate(-8deg)}}
 .laptop{transition:transform .8s var(--ease);transform:perspective(1100px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+/* hero brand watermark: behind all hero content, non-interactive, opacity/transform only */
+.hero .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;user-select:none;overflow:hidden}
+.hero .wm span{font-size:clamp(3.4rem,16.5vw,16rem);font-weight:800;line-height:1;letter-spacing:-.05em;white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(242,13,22,.5));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 clamp(18px,4vw,48px) rgba(242,13,22,.5));opacity:.08;will-change:opacity,transform;animation:wmglow 9s ease-in-out infinite}
+@keyframes wmglow{0%,100%{opacity:.04;transform:scale(1)}50%{opacity:.2;transform:scale(1.025)}}
+.hero .wrap{z-index:1}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}h1 .ln>span{transform:none}.burger{display:none}.links{position:static;clip-path:none;visibility:visible;flex-wrap:wrap;background:none;padding:0;border:0}</style></noscript>
 </head>
@@ -188,7 +193,7 @@ footer{border-top:1px solid var(--line);padding:3.5rem 0 2.5rem;color:var(--mut)
 </nav></div></header>
 
 <main id="main">
-<section class="hero" id="home"><div class="wrap">
+<section class="hero" id="home"><div class="wm" aria-hidden="true"><span>Oyakhilome</span></div><div class="wrap">
  <div>
   <h1><span class="ln"><span>Build Your</span></span><span class="ln"><span>Digital Presence</span></span></h1>
   <p class="tag rv" style="--d:.5s">Modern websites. Real results.</p>
